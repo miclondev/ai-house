@@ -164,7 +164,9 @@ def main(argv):
         size, fps, every = value("--size", "480x270").lower(), int(value("--fps", 24)), int(value("--every", 1))
         name = f"{size}_{fps}fps" + (f"_every{every}" if every > 1 else "")
         if "--limit" not in more and not shutil.which("ffmpeg"):  # say so now, not after hours of pictures
-            raise SystemExit("ffmpeg is not installed, and the film cannot be joined without it. See the README, step 5.")
+            raise SystemExit(
+                "ffmpeg is not installed, and the film cannot be joined without it. See the README, step 5."
+            )
         frames = value("--out", os.path.join(project, "film", "frames_" + name))
         blender([blend] + script("walk.py") + more, force=force)
         if "--limit" in more:

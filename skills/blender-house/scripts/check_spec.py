@@ -122,7 +122,13 @@ def draw(spec, path, scale=60, margin=60):
         for o in items:
             u0, u1, kind = o["offset"], o["offset"] + o["width"], o.get("type", "window")
             poly([at(u0, -0.01), at(u1, -0.01), at(u1, t + 0.01), at(u0, t + 0.01)], "#fff")
-            if kind == "door":
+            if o.get("folding"):  # folding glass doors: a zigzag beside the start of the opening
+                n = o.get("panels", 4)
+                leaf = o["width"] / n
+                zig = [at(u0 + 0.12 * k, t / 2 - (leaf * 0.95 if k % 2 else 0)) for k in range(n + 1)]
+                for q0, q1 in zip(zig, zig[1:]):
+                    line(q0, q1, 2)
+            elif kind == "door":
                 end, side = o.get("hinge", "start") == "end", 1 if o.get("swing", "in") == "in" else -1
                 h, f = (u1 if end else u0), (t if side > 0 else 0)
                 line(at(h, f), at(h, f + side * o["width"]), 2)
@@ -152,6 +158,12 @@ def draw(spec, path, scale=60, margin=60):
     for i, (a, b) in enumerate(zip(pts, pts[1:] + pts[:1])):
         wall(a, b, t, 0, [o for o in spec.get("exterior_openings", []) if o.get("wall") == i])
         L = math.dist(a, b)
+        c = pts[(i + 2) % len(pts)]
+        M = math.dist(b, c)
+        n1, n2 = (-(b[1] - a[1]) / L * t, (b[0] - a[0]) / L * t), (-(c[1] - b[1]) / M * t, (c[0] - b[0]) / M * t)
+        if n1[0] * n2[1] - n1[1] * n2[0] < 0:  # the two walls leave a gap at a corner that points inwards
+            far = (b[0] + n1[0] + n2[0], b[1] + n1[1] + n2[1])
+            poly([b, (b[0] + n1[0], b[1] + n1[1]), far, (b[0] + n2[0], b[1] + n2[1])], "#222")
         turn = -math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
         turn = (turn + 90) % 180 - 90  # never upside down
         nx, ny = (b[1] - a[1]) / L * 0.28, -(b[0] - a[0]) / L * 0.28

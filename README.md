@@ -236,4 +236,9 @@ claude plugin uninstall blender-house@blender-house
 
 ## Licence
 
-Not chosen yet.
+[GNU General Public License](LICENSE), version 3 or (at your option) any later version (GPL-3.0-or-later). You may use, change and share this skill.
+If you share a changed version, it must stay open under the same licence. There is no warranty.
+
+The houses, pictures and films you make with it are yours. Models, surfaces and skies that you add yourself keep their own licences.
+
+This is an independent project. It is not made or endorsed by Blender, Anthropic, Home Builder or BlenderKit.

@@ -1,5 +1,5 @@
 ---
-name: blender-house
+name: ai-house
 description: Builds a furnished 3D house in Blender from a floor plan (a picture, a PDF or a description) and plain wishes, then makes realistic pictures and a walkthrough film. Use when someone wants to turn a floor plan or house drawing into a 3D model, change such a house (walls, windows, finishes, furniture, garden, lights), or get pictures, a film or numbered versions of it.
 ---
 

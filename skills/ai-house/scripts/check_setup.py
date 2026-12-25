@@ -64,7 +64,7 @@ def find_blender():
 
 def blender_env():
     """An empty settings folder of our own, so the user's Blender settings are neither read nor written."""
-    folder = os.path.join(tempfile.gettempdir(), "blender-house-config")
+    folder = os.path.join(tempfile.gettempdir(), "ai-house-config")
     os.makedirs(folder, exist_ok=True)
     return {**os.environ, "BLENDER_USER_CONFIG": folder}
 

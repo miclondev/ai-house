@@ -1,4 +1,4 @@
-# Blender House
+# AI House
 
 A skill for [Claude Code](https://code.claude.com/docs/en/setup). You give Claude a floor plan and say in plain words what you want. It
 builds the house in [Blender](https://www.blender.org), with furniture, garden and lights, and makes realistic pictures and a
@@ -65,10 +65,10 @@ claude plugin marketplace add miclondev/ai-house
 ```
 
 ```bash
-claude plugin install blender-house@blender-house
+claude plugin install ai-house@ai-house
 ```
 
-Or type `/plugin marketplace add miclondev/ai-house` and `/plugin install blender-house@blender-house` inside Claude Code.
+Or type `/plugin marketplace add miclondev/ai-house` and `/plugin install ai-house@ai-house` inside Claude Code.
 
 <details>
 <summary>Other ways to install</summary>
@@ -76,26 +76,26 @@ Or type `/plugin marketplace add miclondev/ai-house` and `/plugin install blende
 From a copy on your computer (needs [git](https://git-scm.com/downloads)):
 
 ```bash
-git clone https://github.com/miclondev/ai-house.git blender-house
+git clone https://github.com/miclondev/ai-house.git ai-house
 ```
 
 ```bash
-claude plugin marketplace add ./blender-house
+claude plugin marketplace add ./ai-house
 ```
 
 ```bash
-claude plugin install blender-house@blender-house
+claude plugin install ai-house@ai-house
 ```
 
-Without the plugin system: copy the folder `skills/blender-house` into `~/.claude/skills/`.
+Without the plugin system: copy the folder `skills/ai-house` into `~/.claude/skills/`.
 
 </details>
 
 Start Claude Code again, or type `/reload-plugins`. Then ask:
 
-> /blender-house:blender-house check my setup
+> /ai-house:ai-house check my setup
 
-(After copying the folder by hand it is `/blender-house`.) You get a list of what is there and what is missing. The check installs
+(After copying the folder by hand it is `/ai-house`.) You get a list of what is there and what is missing. The check installs
 nothing and changes nothing.
 
 **Now jump to [First run](#first-run).** The steps below add more.
@@ -156,25 +156,25 @@ Ask Claude:
 Or do it yourself. In a copy of this repository:
 
 ```bash
-python3 skills/blender-house/scripts/house.py setup
+python3 skills/ai-house/scripts/house.py setup
 ```
 
 ```bash
-python3 skills/blender-house/scripts/house.py new ~/my-first-house
+python3 skills/ai-house/scripts/house.py new ~/my-first-house
 ```
 
 ```bash
-python3 skills/blender-house/scripts/house.py build ~/my-first-house
+python3 skills/ai-house/scripts/house.py build ~/my-first-house
 ```
 
 ```bash
-python3 skills/blender-house/scripts/house.py pictures ~/my-first-house
+python3 skills/ai-house/scripts/house.py pictures ~/my-first-house
 ```
 
 The pictures are in `~/my-first-house/renders`. A quick look at the film (needs step 5):
 
 ```bash
-python3 skills/blender-house/scripts/house.py film ~/my-first-house --size 320x180 --every 12
+python3 skills/ai-house/scripts/house.py film ~/my-first-house --size 320x180 --every 12
 ```
 
 You can open `~/my-first-house/house.blend` in Blender and look around. Do not change things there: the next build makes the file new.
@@ -203,7 +203,7 @@ Put your plan into a folder and tell Claude, for example:
 | The film stops with "ffmpeg is not installed" | Step 5, then run it again. Finished frames are kept |
 | Claude cannot reach the open Blender | Blender must be open with "Start MCP Server" clicked. `claude mcp list` shows the connection |
 
-More in [troubleshooting](skills/blender-house/reference/troubleshooting.md).
+More in [troubleshooting](skills/ai-house/reference/troubleshooting.md).
 
 ## Known limits
 
@@ -224,15 +224,15 @@ to Claude, as in any other session.
 To remove it:
 
 ```bash
-claude plugin uninstall blender-house@blender-house
+claude plugin uninstall ai-house@ai-house
 ```
 
 ## For the curious
 
-- [What Claude reads](skills/blender-house/SKILL.md)
-- The files that describe a house: [house](skills/blender-house/reference/house.md), [inside](skills/blender-house/reference/interior.md),
-  [garden](skills/blender-house/reference/garden.md), [models](skills/blender-house/reference/models.md),
-  [pictures and film](skills/blender-house/reference/pictures-and-film.md)
+- [What Claude reads](skills/ai-house/SKILL.md)
+- The files that describe a house: [house](skills/ai-house/reference/house.md), [inside](skills/ai-house/reference/interior.md),
+  [garden](skills/ai-house/reference/garden.md), [models](skills/ai-house/reference/models.md),
+  [pictures and film](skills/ai-house/reference/pictures-and-film.md)
 
 ## Licence
 

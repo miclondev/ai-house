@@ -1,8 +1,8 @@
 {
-  "name": "blender-house",
-  "version": "0.1.1",
+  "name": "ai-house",
+  "version": "0.2.0",
   "description": "Builds a furnished 3D house in Blender from a floor plan and plain wishes, with realistic pictures and a walkthrough film.",
-  "author": {"name": "blender-house contributors"},
+  "author": {"name": "ai-house contributors"},
   "license": "GPL-3.0-or-later",
   "homepage": "https://github.com/miclondev/ai-house",
   "repository": "https://github.com/miclondev/ai-house",

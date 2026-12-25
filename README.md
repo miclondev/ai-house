@@ -61,14 +61,14 @@ Newer versions such as 5.3 were not tested. If Blender is in an unusual place, s
 In a terminal:
 
 ```bash
-claude plugin marketplace add miclondev/claude-blender
+claude plugin marketplace add miclondev/ai-house
 ```
 
 ```bash
 claude plugin install blender-house@blender-house
 ```
 
-Or type `/plugin marketplace add miclondev/claude-blender` and `/plugin install blender-house@blender-house` inside Claude Code.
+Or type `/plugin marketplace add miclondev/ai-house` and `/plugin install blender-house@blender-house` inside Claude Code.
 
 <details>
 <summary>Other ways to install</summary>
@@ -76,7 +76,7 @@ Or type `/plugin marketplace add miclondev/claude-blender` and `/plugin install 
 From a copy on your computer (needs [git](https://git-scm.com/downloads)):
 
 ```bash
-git clone https://github.com/miclondev/claude-blender.git blender-house
+git clone https://github.com/miclondev/ai-house.git blender-house
 ```
 
 ```bash

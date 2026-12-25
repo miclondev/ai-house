@@ -4,7 +4,7 @@
   "description": "Builds a furnished 3D house in Blender from a floor plan and plain wishes, with realistic pictures and a walkthrough film.",
   "author": {"name": "blender-house contributors"},
   "license": "GPL-3.0-or-later",
-  "homepage": "https://github.com/miclondev/claude-blender",
-  "repository": "https://github.com/miclondev/claude-blender",
+  "homepage": "https://github.com/miclondev/ai-house",
+  "repository": "https://github.com/miclondev/ai-house",
   "keywords": ["blender", "house", "floor plan", "architecture", "3d", "walkthrough"]
 }

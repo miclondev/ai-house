@@ -16,6 +16,14 @@ def signed_area(p):
     return sum(p[i - 1][0] * p[i][1] - p[i][0] * p[i - 1][1] for i in range(len(p))) / 2
 
 
+def inside(pts, x, y):
+    hit = False
+    for (ax, ay), (bx, by) in zip(pts, pts[1:] + pts[:1]):
+        if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
+            hit = not hit
+    return hit
+
+
 def distance_to_outline(pts, x, y):
     best = 1e9
     for (ax, ay), (bx, by) in zip(pts, pts[1:] + pts[:1]):
@@ -81,11 +89,24 @@ def check(spec):
                     f"{tag}: ends on the outer face at ({x}, {y}). End it inside the outside wall, or it shows outside"
                 )
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "furniture.py"), encoding="utf-8") as f:
-        types = re.findall(r"^def _parts_(\w+)", f.read(), re.M)
+        params = dict(re.findall(r"^def _parts_(\w+)\((.*?)\)", f.read(), re.M))
+    types = list(params)
     for q in spec.get("furniture", []):
         if q.get("type") not in types:
             bad.append(f"furniture: there is no type '{q.get('type')}'. There are: {', '.join(types)}")
-        elif "at" not in q:
+        elif "at" in q:
+            a = [p.strip().split("=") for p in params[q["type"]].split(",") if "=" in p]
+            size = {k: float(v) for k, v in a if v.replace(".", "").isdigit()}
+            size.update({k: v for k, v in q.items() if k in size})
+            w = size.get("w", size.get("dia", 0.4))
+            d = size.get("d", size.get("l", size.get("dia", 0.4)))
+            c, s, (x, y) = math.cos(math.radians(q.get("rot", 0))), math.sin(math.radians(q.get("rot", 0))), q["at"]
+            ends = [(x + u * c - v * s, y + u * s + v * c) for u in (-w / 2, w / 2) for v in (-d / 2, d / 2)]
+            if inside(pts, x, y) and not all(inside(pts, *e) for e in ends):
+                odd.append(
+                    f"furniture {q.get('name', q['type'])} at {q['at']}: reaches through an outside wall ({w} x {d} m)"
+                )
+        else:
             bad.append(f"furniture {q['type']}: needs \"at\": [x, y]")
     if not spec.get("rooms"):
         odd.append("no rooms: skirting, tiles, automatic lights and inside views need them")

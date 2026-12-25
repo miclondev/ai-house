@@ -9,7 +9,7 @@
 - `views.json`:
   ```json
   {"light": {"time": "late"},
-   "exposure": {"outside": [0.8, 6300], "inside": [1.3, 5000]},
+   "exposure": {"outside": [0.8, 6300], "inside": [1.3, 4400]},
    "views": {
     "front": {"eye": [6, -12.5, 1.5], "look": [6, 0], "lens": 26, "group": "01_outside"},
     "bedroom": {"room": [7.06, 2.76, 11.75, 7.75], "lens": 18, "group": "inside_bedroom"}}}
@@ -19,7 +19,8 @@
   background. `group` = folder for saved versions; names that start with "inside" get the inside exposure.
 - `light.time`: "day", "late" (low warm sun) or "evening" (lamps lead). Change single values with `azimuth` (0 north, 90 east),
   `elevation`, `sun`, `strength`.
-- `exposure` is [stops, kelvin]; one view can have its own `exposure` and `white`. Higher kelvin = warmer picture.
+- `exposure` is [stops, kelvin]; one view can have its own `exposure` and `white`. Higher kelvin = warmer picture; if white walls look orange
+  inside, go down to about 4000.
 - Too dark inside? Raise the inside exposure first, then the lamps.
 
 ## Film

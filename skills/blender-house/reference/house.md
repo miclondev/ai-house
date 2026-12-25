@@ -36,12 +36,14 @@ to the south (small y). `examples/sample_house/house.json` is a complete small e
 - `note` = a name of its own for each opening. Curtains, frosted glass, doors in the film and bought models use it.
 - Doors: `hinge` "start" or "end" of the opening; `swing` "in" or "out" ("in" = into the house, for an inside wall to the left
   when looking from `from` to `to`); `style` = material of the leaf; `frame` = material of the frame.
-- Windows and sliders: `panels` = number of panes. A `door` with `"folding": true` becomes folding glass doors, drawn open.
+- Windows and sliders: `panels` = number of panes. A `door` with `"folding": true` becomes folding glass doors,
+  drawn open: they always stack at the start of the opening, on the outside.
 
 ## Rooms
 `rooms`: `name` and `rect` [x0, y0, x1, y1] between the **inner faces** of the walls. Needed for skirting, tiles, automatic lights
 and inside views. An open side without a wall: `"open_sides": "N"`. A terrace listed as a room: `"inside": false`. Rooms are plain
-rectangles; split an L-shaped room into two.
+rectangles: split an L-shaped room into two with different names, such as "Hall" and "Hall east", each with the shared side in
+`open_sides`. Small steps in a wall do not matter.
 
 ## Floor, ceiling, roof, terrace
 - `floor_material`, `ceiling_material`.
@@ -54,13 +56,23 @@ rectangles; split an L-shaped room into two.
 ## Furniture
 `{"type": "sofa", "at": [x, y], "rot": 0}` with `at` = middle. Optional sizes in brackets, `name` to refer to it later.
 
-bed (w, l), wardrobe (w, d, h), desk (w, d), chair, sofa (w, d), sofa_l (w, d, chaise), coffee_table (w, d), round_table (dia),
-rug (w, d), tv (w), shelves (w, d, h, n), dining (w, d, seats), kitchen_run (w, d), fridge, island (w, d, stools), washer, tub,
-shower (w, d), walkin (w, d, glass), vanity (w, d), wc, lounger, planter (w), car (l, w).
+In brackets the sizes in metres when you give none:
+bed (w 1.6, l 2.0, plus night tables: 2.8 wide), wardrobe (w 1.4, d 0.6, h 2.2), desk (w 1.2, d 0.6), chair, sofa (w 2.4, d 0.85),
+sofa_l (w 2.6, d 0.95, chaise 2.2), coffee_table (w 1.1, d 0.6), round_table (dia 1.2), rug (w 3.6, d 3.0), tv (w 1.8), shelves
+(w 1.4, d 0.3, h 2.2, n 5 boards), dining (w 1.8, d 0.9, seats 6; chairs add 0.5 on both long sides), kitchen_run (w 5.5, d 0.6, with
+sink and hob, top at 0.94), fridge (0.7 x 0.7), island (w 2.4, d 0.9, stools 3), washer, tub (1.8 x 0.8), shower (w 1.0, d 1.0),
+walkin (w 1.5, d 0.85, glass), vanity (w 1.2, d 0.55), wc, lounger, planter (w 1.6), car (l 4.5, w 1.85).
 
-At `rot` 0 most pieces have their back to the **north** and are used from the south: bed (head north), chair, wc, shower, walkin,
-washer, island (stools south). **Sofas are the other way:** back to the south. Loungers have the head to the east, cars drive east.
-`rot` turns counter-clockwise. Turned by 90, width and depth change places.
+At `rot` 0:
+- width runs east to west;
+- the back is to the **north** for bed (head), chair, kitchen_run (tap), tv, wc, shower, walkin and washer; an island has its stools on the
+  south side;
+- **sofa and sofa_l are the other way**: back to the south;
+- wardrobe, shelves, desk, vanity, fridge, tables and rug look the same from both sides;
+- a lounger has its head to the east, a car drives east.
+
+`rot` turns counter-clockwise. Turned by 90, width and depth change places. `check` warns when a piece reaches through an outside wall,
+but not about inside walls or other furniture: look at the plan picture.
 
 These are simple shapes that show size and place. For real models see [models.md](models.md).
 

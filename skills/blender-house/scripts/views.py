@@ -38,6 +38,46 @@ def plan_view(spec):
     return {"plan": [(x0 + x1) / 2, (y0 + y1) / 2], "size": [x1 - x0 + 2, y1 - y0 + 2], "group": "plan"}
 
 
+def plan_marks(spec):
+    """For the plan view only: coloured marks above the walls for every opening, and the room names above the furniture.
+    Windows blue, doors orange with a line where the open leaf stands, plain openings white. Returns the new objects."""
+    import bk_assets as bk
+    import housekit as hk
+    import materials as mt
+
+    H, made = spec.get("wall_height", 3.0) + 0.02, []
+    colours = {
+        "window": (0.05, 0.35, 1.0),
+        "door": (1.0, 0.25, 0.02),
+        "opening": (1, 1, 1),
+        "plate": (0.01, 0.01, 0.01),
+    }
+    m = {}
+    for k, c in colours.items():
+        m[k] = bpy.data.materials.new("Plan_" + k)
+        m[k].use_nodes = True
+        mt.emitter(m[k], c, 1)
+
+    def flat(at, size, mat, angle=0.0, z=H):
+        made.append(hk.box("PlanMark", (*at, z), (*size, 0.01), mat, "Labels", angle))
+
+    for o in bk.opening_transforms(spec):
+        kind = "window" if o.get("type", "window") in ("window", "slider") or o.get("folding") else o["type"]
+        flat(o["center"], (o["width"], o["wall_t"] * 1.1), m[kind], o["angle"])
+        if kind == "door":
+            d = Vector((math.cos(o["angle"]), math.sin(o["angle"])))
+            n = Vector((-d.y, d.x)) * (1 if o.get("swing", "in") == "in" else -1)
+            hinge = Vector(o["center"]) + d * o["width"] / 2 * (1 if o.get("hinge", "start") == "end" else -1)
+            flat(hinge + n * (o["wall_t"] + o["width"]) / 2, (0.06, o["width"]), m[kind], o["angle"])
+    for o in [o for o in bpy.data.objects if o.name.startswith("Label_")]:
+        o.location.z = H + 0.04
+        o.data.materials.clear()
+        o.data.materials.append(m["opening"])
+        bpy.context.view_layer.update()
+        flat(o.location.xy, (o.dimensions.x + 0.25, o.dimensions.y + 0.2), m["plate"], 0.0, H + 0.02)
+    return made
+
+
 def all_views(spec, cfg):
     return cfg.get("views") or auto_views(spec)
 
@@ -103,7 +143,7 @@ def aim(cam, v):
 def expose(v, cfg):
     """Exposure in stops and white balance in kelvin, per view or for all outside / inside views."""
     group = "inside" if "room" in v or str(v.get("group", "")).startswith("inside") else "outside"
-    base = {"outside": [0.0, 6500], "inside": [1.0, 5400], **cfg.get("exposure", {})}[group]
+    base = {"outside": [0.0, 6500], "inside": [1.0, 4600], **cfg.get("exposure", {})}[group]
     if "plan" in v:
         base = [1.0, 6500]
     vs = bpy.context.scene.view_settings

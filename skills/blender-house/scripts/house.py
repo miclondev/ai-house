@@ -6,7 +6,7 @@
     python3 house.py build PROJECT                the house, garden and lights -> PROJECT/house.blend
     python3 house.py pictures PROJECT             pictures -> PROJECT/renders/    (--views, --size 1920x1080, --samples 200)
     python3 house.py route PROJECT                tests the film route for things in the way
-    python3 house.py film PROJECT                 the film -> PROJECT/film/    (--size 480x270, --samples, --fps, --shots, --limit)
+    python3 house.py film PROJECT                 the film -> PROJECT/film/    (--size 480x270, --samples, --fps, --every, --shots, --limit)
     python3 house.py view PROJECT                 a Blender window that follows every new build
     python3 house.py save PROJECT "name"          keeps everything as the next numbered version    (--note)
 

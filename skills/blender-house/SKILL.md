@@ -26,11 +26,14 @@ On Windows use `python` if `python3` is not found. Run it without a step for the
 
 1. **Read the drawing.** Find the outer size, the outline, inside walls, every door and window (which wall, how far along, how
    wide) and the room names. If no size is written on it, ask the user for one real length. Never guess the scale.
-2. **Write `house.json`.** Start with `house.py new <folder> --empty`, which keeps the sample's walls as a pattern to replace.
-   Format: [reference/house.md](reference/house.md).
+2. **Write `house.json`.** Start with `house.py new <folder> --empty`, which gives only a `house.json` with the sample's walls as a
+   pattern to replace. Format: [reference/house.md](reference/house.md). The other files (`interior.json`, `garden.json`, `views.json`,
+   `film.json`) are written later, when needed; `examples/sample_house/` here has one of each to copy from.
 3. **Compare with the drawing.** `house.py check` finds mistakes. Then `house.py build --only-walls` and
-   `house.py pictures --views plan` give `renders/plan.png`: the house from above, roof off, rooms named. Look at it next to the
-   drawing: outline, each opening, door swings, proportions. Repeat until they agree, and tell the user what you had to assume.
+   `house.py pictures --views plan` give `renders/plan.png`: the house from above, roof off, rooms named, windows and glass doors
+   blue, doors orange with a line for the open leaf, open passages white. Look at it next to the drawing: outline, each opening, door
+   swings, proportions. (`check` also writes `plan.svg`, a clean line drawing with wall numbers and sizes, best shown to the user in a
+   web browser.) Repeat until they agree, and tell the user what you had to assume, such as heights and sills.
 4. **Furniture and finishes.** Built-in furniture in `house.json`; tiles, curtains, lamps and colours in `interior.json`:
    [reference/interior.md](reference/interior.md). Models from BlenderKit are optional: [reference/models.md](reference/models.md).
 5. **Garden.** Paths, beds, trees, lights in `garden.json`: [reference/garden.md](reference/garden.md).

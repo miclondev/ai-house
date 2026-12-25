@@ -101,9 +101,12 @@ if __name__ == "__main__":
         for name, shown in (("Roof", False), ("Planting", False), ("Labels", True)):
             if layers.get(name):
                 layers[name].exclude = shown != ("plan" in known[n])
+        marks = views.plan_marks(spec) if "plan" in known[n] else []
         views.aim(cam, known[n])
         views.expose(known[n], cfg)
         bpy.context.scene.render.filepath = os.path.join(out, n + ".png")
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
+        for o in marks:
+            bpy.data.objects.remove(o)
         print("PICTURE", n, round(time.time() - t0, 1), "s", bpy.context.scene.render.filepath, flush=True)

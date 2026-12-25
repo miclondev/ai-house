@@ -1,0 +1,12 @@
+{
+  "name": "blender-house",
+  "description": "One plugin: build a house in Blender from a floor plan.",
+  "owner": {"name": "blender-house contributors"},
+  "plugins": [
+    {
+      "name": "blender-house",
+      "source": "./",
+      "description": "Builds a furnished 3D house in Blender from a floor plan and plain wishes, with realistic pictures and a walkthrough film."
+    }
+  ]
+}

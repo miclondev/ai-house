@@ -1,0 +1,32 @@
+# Projects and everything made or downloaded while using the skill
+*.blend
+*.blend1
+/projects/
+drawings/
+renders/
+versions/
+film/
+assets/
+LATEST
+LATEST.txt
+plan.svg
+download_status.json
+
+# Models, skies, films and plans: often under licences that do not allow sharing
+*.exr
+*.hdr
+*.glb
+*.gltf
+*.fbx
+*.obj
+*.mp4
+*.mov
+*.pdf
+
+# Computer files
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.venv/
+.claude/

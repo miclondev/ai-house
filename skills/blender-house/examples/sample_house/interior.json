@@ -1,0 +1,21 @@
+{
+ "_about": "Finishes and lights inside. Room names come from \"rooms\", window names from \"note\" in house.json.",
+ "skirting": {"h": 0.08},
+ "tiles": [{"room": "Bathroom"}],
+ "frosted": ["bath"],
+ "curtains": ["living front", "bedroom"],
+ "ceiling_lights": "auto",
+ "watts_per_m2": 4,
+ "pendants": [
+  {"at": [1.9, 5.75, 1.55], "watts": 20},
+  {"at": [3.1, 5.75, 1.55], "watts": 20},
+  {"at": [5.35, 5.5, 1.45], "style": "lantern", "r": 0.24, "h": 0.42, "watts": 25}
+ ],
+ "wall_lamps": [{"at": [8.5, 7.75, 1.35], "face": [0, -1]}, {"at": [10.7, 7.75, 1.35], "face": [0, -1]}],
+ "mirrors": [{"at": [9.6, 2.63, 1.55], "face": [0, -1], "w": 1.1, "h": 0.9}],
+ "slats": [{"lo": [6.9, 4.75, 0], "hi": [6.94, 7.7, 2.76]}],
+ "boxes": [
+  {"name": "SofaCushion1", "lo": [1.75, 3.72, 0.44], "hi": [2.15, 3.86, 0.8], "material": "FabricClay", "soft": 0.05},
+  {"name": "SofaCushion2", "lo": [3.0, 3.72, 0.44], "hi": [3.4, 3.86, 0.8], "material": "FabricOlive", "soft": 0.05}
+ ]
+}

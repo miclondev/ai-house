@@ -1,0 +1,7 @@
+{
+  "name": "blender-house",
+  "version": "0.1.0",
+  "description": "Builds a furnished 3D house in Blender from a floor plan and plain wishes, with realistic pictures and a walkthrough film.",
+  "author": {"name": "blender-house contributors"},
+  "keywords": ["blender", "house", "floor plan", "architecture", "3d", "walkthrough"]
+}

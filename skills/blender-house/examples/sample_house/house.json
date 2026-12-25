@@ -1,0 +1,58 @@
+{
+ "name": "sample_house",
+ "_about": "A made-up one-bedroom house, 12 x 8 m, drawn for this toolkit. All sizes in metres.",
+ "wall_height": 2.8,
+ "exterior": {"points": [[0, 0], [12, 0], [12, 8], [0, 8]], "thickness": 0.25, "outside_material": "WarmWhite", "inside_material": "WallCream"},
+ "_walls": "0 = south (front), 1 = east, 2 = north, 3 = west. Offsets run along the wall in that order of corners.",
+ "exterior_openings": [
+  {"wall": 0, "type": "window", "note": "living front", "offset": 1.0, "width": 3.2, "sill": 0.3, "height": 2.0},
+  {"wall": 0, "type": "door", "note": "front door", "offset": 5.4, "width": 1.0, "height": 2.15, "hinge": "end", "style": "WoodDark"},
+  {"wall": 0, "type": "window", "note": "bath", "offset": 9.4, "width": 0.8, "sill": 1.5, "height": 0.7},
+  {"wall": 1, "type": "window", "note": "bedroom", "offset": 3.9, "width": 2.0, "sill": 0.9, "height": 1.3},
+  {"wall": 2, "type": "window", "note": "kitchen", "offset": 7.5, "width": 1.8, "sill": 1.1, "height": 1.1},
+  {"wall": 3, "type": "slider", "note": "terrace doors", "offset": 4.2, "width": 3.0, "sill": 0.02, "height": 2.3}
+ ],
+ "interior": [
+  {
+   "note": "living / private side",
+   "from": [7.0, 0.15],
+   "to": [7.0, 7.85],
+   "thickness": 0.12,
+   "openings": [
+    {"type": "door", "note": "bathroom door", "offset": 1.15, "width": 0.8, "height": 2.1, "swing": "out"},
+    {"type": "door", "note": "bedroom door", "offset": 3.15, "width": 0.9, "height": 2.1, "swing": "out", "hinge": "start"}
+   ]
+  },
+  {"note": "bathroom / bedroom", "from": [7.0, 2.7], "to": [11.85, 2.7], "thickness": 0.12}
+ ],
+ "rooms": [
+  {"name": "Living", "rect": [0.25, 0.25, 6.94, 4.6], "open_sides": "N"},
+  {"name": "Kitchen", "rect": [0.25, 4.6, 6.94, 7.75], "open_sides": "S"},
+  {"name": "Bathroom", "rect": [7.06, 0.25, 11.75, 2.64]},
+  {"name": "Bedroom", "rect": [7.06, 2.76, 11.75, 7.75]}
+ ],
+ "floor_material": "OakFloor",
+ "ceiling_material": "CeilingWarm",
+ "roof": {"type": "flat", "overhang": 0.5, "parapet": 0.35, "parapet_material": "WarmWhite", "fascia_material": "Charcoal"},
+ "room_lights": {"watts": 60},
+ "site": [{"name": "Terrace", "center": [-2.13, 2.3, -0.1], "dims": [3.75, 4.6, 0.1], "planks": true}],
+ "furniture": [
+  {"type": "rug", "at": [2.6, 2.3], "w": 3.0, "d": 2.2},
+  {"type": "sofa", "at": [2.6, 3.85], "rot": 180},
+  {"type": "coffee_table", "at": [2.6, 2.4]},
+  {"type": "shelves", "at": [0.42, 4.3], "rot": -90, "w": 0.7, "d": 0.3, "h": 2.0},
+  {"type": "kitchen_run", "at": [2.5, 7.42], "w": 4.2},
+  {"type": "fridge", "at": [5.1, 7.38]},
+  {"type": "island", "at": [2.5, 5.75], "w": 2.0, "stools": 3},
+  {"type": "dining", "at": [5.35, 5.5], "rot": 90, "w": 1.6, "seats": 4},
+  {"type": "bed", "at": [9.6, 6.55]},
+  {"type": "wardrobe", "at": [7.38, 5.6], "rot": 90, "w": 2.0},
+  {"type": "desk", "at": [11.4, 3.4], "rot": 90},
+  {"type": "chair", "at": [10.75, 3.4], "rot": 90},
+  {"type": "walkin", "at": [11.3, 1.45], "rot": -90, "w": 2.3, "d": 0.85},
+  {"type": "vanity", "at": [9.6, 2.36]},
+  {"type": "wc", "at": [8.3, 2.34]},
+  {"type": "lounger", "name": "Lounger1", "at": [-2.4, 1.4]},
+  {"type": "lounger", "name": "Lounger2", "at": [-2.4, 2.8]}
+ ]
+}

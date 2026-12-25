@@ -1,0 +1,39 @@
+{
+ "_about": "Outside. ground_z is the garden level; the floor of the house is 0.",
+ "ground_z": -0.3,
+ "seed": 7,
+ "plot": [-12, -12, 22, 16],
+ "grass_density": 35,
+ "paths": [{"name": "front step", "rect": [5.0, -0.8, 6.8, -0.25], "top": -0.14, "glow": "S"}],
+ "entry": {"rect": [5.0, -9.0, 6.8, -0.8], "beds": [[4.0, -6.5, 4.8, -1.6], [7.0, -6.5, 7.8, -1.6]], "row": ["ball", "grass", "agave"], "step": 0.95},
+ "walks": [{"name": "to the terrace", "pts": [[5.1, -7.5], [1.5, -7.2], [-2.0, -4.5], [-2.1, -0.2]], "width": 1.1, "lights": 3.5}],
+ "beds": [
+  {"name": "window bed", "rect": [0.3, -1.35, 3.8, -0.45], "plants": ["agapanthus", "grass", "agapanthus"], "step": 0.7},
+  {"name": "corner", "blob": [11.5, -2.6, 2.6, 1.1], "material": "PebbleLight", "plants": ["agave", "aloe"], "step": 0.9}
+ ],
+ "mounds": [
+  {
+   "name": "east",
+   "blob": [16.5, -2.5, 3.2, 2.4],
+   "h": 0.7,
+   "shoulder": 1.8,
+   "count": 14,
+   "high": ["grass", "bougainvillea"],
+   "low": ["ball", "aloe"],
+   "stones": [["boulder0", 14.4, -3.6, 1.0], ["boulder1", 15.0, -4.3, 0.6]]
+  }
+ ],
+ "trees": [
+  {"src": "jacaranda_a", "at": [-7.5, -5.5], "height": 6.5},
+  {"src": "acacia_b", "at": [16.8, -2.4], "height": 5.5},
+  {"src": "tall_shade", "at": [-6.5, 11.5], "height": 8.5},
+  {"src": "acacia_a", "at": [17.0, 12.0], "height": 7.0}
+ ],
+ "pots": [
+  {"at": [4.75, -0.5], "z": -0.26, "plant": "agave"},
+  {"at": [7.05, -0.5], "z": -0.26, "plant": "agave"},
+  {"at": [-0.7, 4.2], "z": -0.02, "plant": "strelitzia", "size": 0.8}
+ ],
+ "wall_lights": [[4.95, 0, "S"], [6.85, 0, "S"], [0, 4.3, "W"]],
+ "uplights": [{"at": [15.6, -2.6], "aim": [0.4, 0, 1]}]
+}
